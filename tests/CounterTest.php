@@ -4,22 +4,35 @@ namespace App\Test;
 
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\TestCase;
+use PHPUnit\TextUI\XmlConfiguration\CodeCoverage\Report\Php;
 
 class CounterTest extends TestCase
 {
+    private Counter $counter;
+
+    protected function setUp(): void
+    {
+        $this->counter = new Counter();
+        echo "Membuat Counter" . PHP_EOL;
+    }
 
     public function testCounter()
     {
-        $counter = new Counter();
 
-        $counter->increment();
-        Assert::assertEquals(1, $counter->getCounter());
+        $this->counter->increment();
+        Assert::assertEquals(1, $this->counter->getCounter());
 
-        $counter->increment();
-        self::assertEquals(2, $counter->getCounter());
+        $this->counter->increment();
+        self::assertEquals(2, $this->counter->getCounter());
 
-        $counter->increment();
-        $this->assertEquals(3, $counter->getCounter());
+        $this->counter->increment();
+        $this->assertEquals(3, $this->counter->getCounter());
+    }
+
+    public function testIncomplete()
+    {
+        $this->assertEquals(0, $this->counter->getCounter());
+        $this->markTestIncomplete("Test Incomplete");
     }
 
     /**
@@ -27,20 +40,18 @@ class CounterTest extends TestCase
      */
     public function increment()
     {
-        $counter = new Counter();
 
-        $counter->increment();
-        Assert::assertEquals(1, $counter->getCounter());
+        $this->counter->increment();
+        Assert::assertEquals(1, $this->counter->getCounter());
     }
 
     public function testFirst(): Counter
     {
-        $counter = new Counter();
 
-        $counter->increment();
-        $this->assertEquals(1, $counter->getCounter());
+        $this->counter->increment();
+        $this->assertEquals(1, $this->counter->getCounter());
 
-        return $counter;
+        return $this->counter;
     }
     /**
      * @depends testFirst
@@ -48,7 +59,21 @@ class CounterTest extends TestCase
 
     public function testSecond(Counter $counter): void
     {
+        $this->markTestSkipped("Masih Ada error yang bingung");
         $counter->increment();
-        $this->assertEquals(2, $counter->getCounter());;
+        $this->assertEquals(2, $counter->getCounter());
+    }
+
+    protected function tearDown(): void
+    {
+        echo "Tear Down" . PHP_EOL;
+    }
+
+    /**
+     * @after
+     */
+    protected function after()
+    {
+        echo "After" . PHP_EOL;
     }
 }

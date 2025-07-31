@@ -15,4 +15,9 @@ class Person
 
         return "Hallo $name My Name is $this->name";
     }
+
+    public function sayGoodBye(?string $name)
+    {
+        echo "Good Bye $name" . PHP_EOL;
+    }
 }
